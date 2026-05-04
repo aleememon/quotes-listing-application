@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Quotes Listing</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+
+  <div class="max-w-6xl mx-auto p-6">
+    <h1 class="text-3xl font-bold text-center mb-6">Quotes</h1>
+
+    <!-- Quotes Container -->
+    <div id="quotesContainer" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6"></div>
+  </div>
+
+  <script>
+    const container = document.getElementById("quotesContainer");
+
+    async function fetchQuotes() {
+      try {
+        const res = await fetch("https://api.freeapi.app/api/v1/public/quotes");
+        const data = await res.json();
+
+        const quotes = data.data.data;
+
+        displayQuotes(quotes);
+      } catch (error) {
+        console.error("Error fetching quotes:", error);
+      }
+    }
+
+    function displayQuotes(quotes) {
+      container.innerHTML = "";
+
+      quotes.forEach(q => {
+        const card = document.createElement("div");
+        card.className = "bg-white p-5 rounded-xl shadow";
+
+        card.innerHTML = `
+          <p class="text-gray-800 mb-4">"${q.content}"</p>
+          <p class="text-right text-sm font-semibold text-gray-600">- ${q.author}</p>
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    fetchQuotes();
+  </script>
+
+</body>
+</html>
